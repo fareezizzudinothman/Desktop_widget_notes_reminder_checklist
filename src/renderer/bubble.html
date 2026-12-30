@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:">
+<title>Sticky Widget button</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="bubble.css">
+</head>
+<body>
+<button id="bubble" type="button" aria-label="Show or hide notes" title="Click to show or hide. Drag to move.">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12M6 12h12M6 16h7"/></svg>
+  <img alt="" hidden>
+</button>
+<span id="badge" hidden></span>
+<script src="icons.js"></script>
+<script src="bubble.js"></script>
+</body>
+</html>

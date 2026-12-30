@@ -1,0 +1,21 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+#bubble {
+  position: absolute; inset: 6px; width: 52px; height: 52px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  box-shadow: 0 2px 5px rgb(20 28 46 / .4); cursor: grab; touch-action: none;
+}
+#bubble:hover { filter: brightness(1.06); }
+#bubble:active { cursor: grabbing; }
+#bubble svg { width: 26px; height: 26px; display: block; margin: auto; pointer-events: none;
+  fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+#bubble img { width: 100%; height: 100%; display: block; border-radius: 50%; pointer-events: none; }
+#bubble [hidden] { display: none; }
+#badge {
+  position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px; box-sizing: border-box;
+  padding: 0 5px; border-radius: 10px; background: #c8203f; color: #fff; pointer-events: none;
+  font: 700 12px/20px "Segoe UI", sans-serif; text-align: center;
+}
+#badge[hidden] { display: none; }
+.ringing #bubble { animation: ring 1.2s ease-in-out infinite; }
+@keyframes ring { 0%, 60%, 100% { transform: none; } 15%, 45% { transform: rotate(-12deg); } 30% { transform: rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { .ringing #bubble { animation: none; } }

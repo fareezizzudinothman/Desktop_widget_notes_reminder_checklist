@@ -1,0 +1,37 @@
+/* Colours for every theme, shared by the panel and the round button.
+   The defaults cover Auto, Light and Dark; the others replace them. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#eef1f7, #161d2c);
+  --surface: light-dark(#ffffff, #212a3d);
+  --ink: light-dark(#23304a, #e6eaf3);
+  --muted: light-dark(#5a6680, #a3aec4);
+  --line: light-dark(#cdd4e2, #38445d);
+  --accent: #ffc93c;
+  --on-accent: #23304a;
+  --alert: light-dark(#b81c39, #ff8da0);
+}
+:root[data-theme=ocean], .sample[data-sample=ocean] {
+  --bg: #e6f1f5; --surface: #ffffff; --ink: #12394a; --muted: #466577; --line: #bcd5df;
+  --accent: #0b7492; --on-accent: #ffffff;
+}
+:root[data-theme=forest], .sample[data-sample=forest] {
+  --bg: #eaf2ea; --surface: #ffffff; --ink: #1f3b2a; --muted: #4c6554; --line: #c3d6c5;
+  --accent: #2c7646; --on-accent: #ffffff;
+}
+:root[data-theme=rose], .sample[data-sample=rose] {
+  --bg: #faecf0; --surface: #ffffff; --ink: #4a1f33; --muted: #7a4f61; --line: #eccbd6;
+  --accent: #b93261; --on-accent: #ffffff;
+}
+:root[data-theme=midnight], .sample[data-sample=midnight] {
+  --bg: #0b0b12; --surface: #181824; --ink: #ecebf5; --muted: #a5a3ba; --line: #33324a;
+  --accent: #a78bfa; --on-accent: #17122b;
+}
+:root[data-theme=sunset], .sample[data-sample=sunset] {
+  --bg: #2a1820; --surface: #3a2430; --ink: #fbe9e4; --muted: #cfaeb0; --line: #5a3a48;
+  --accent: #ff9a62; --on-accent: #2a1820;
+}
+/* The picker's samples for the default themes. */
+.sample[data-sample=light] { --bg: #eef1f7; --accent: #ffc93c; }
+.sample[data-sample=dark] { --bg: #161d2c; --accent: #ffc93c; }
+.sample[data-sample=system] { --bg: #8b95aa; --accent: #ffc93c; }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:">
+<title>Sticky Widget</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <input id="search" type="search" placeholder="Search everything" aria-label="Search everything">
+  <button id="pin" class="icon" type="button" aria-label="Keep on top">
+    <svg viewBox="0 0 24 24"><path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7"/></svg></button>
+  <button id="settings-button" class="icon" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings">
+    <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></button>
+  <button id="hide" class="icon" type="button" aria-label="Hide panel" title="Hide panel">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</header>
+<div id="settings" hidden>
+  <h3 id="theme-heading">Theme</h3>
+  <div id="themes" class="choices" role="group" aria-labelledby="theme-heading"></div>
+  <h3 id="icon-heading">Button icon</h3>
+  <div id="icons" class="choices" role="group" aria-labelledby="icon-heading"></div>
+  <button id="upload" class="outlined" type="button">Upload a picture</button>
+  <input id="picture" type="file" accept="image/*" aria-label="Picture for the button icon" hidden>
+  <p id="icon-error" class="error" role="alert" hidden></p>
+</div>
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-notes" aria-controls="notes" data-tab="notes" type="button">Notes</button>
+  <button role="tab" id="tab-checklists" aria-controls="checklists" data-tab="checklists" type="button">Checklist</button>
+  <button role="tab" id="tab-reminders" aria-controls="reminders" data-tab="reminders" type="button">Reminders<span id="ring-count" hidden></span></button>
+</nav>
+<main>
+  <section id="notes" role="tabpanel" aria-labelledby="tab-notes">
+    <h2>Notes</h2>
+    <form id="add-note">
+      <textarea name="text" rows="2" maxlength="20000" placeholder="Write a note…" aria-label="New note"></textarea>
+      <button class="primary wide" type="submit">Add note</button>
+      <p id="note-error" class="error" role="alert" hidden>Write something first.</p>
+    </form>
+    <div class="list"></div>
+  </section>
+  <section id="checklists" role="tabpanel" aria-labelledby="tab-checklists">
+    <h2>Checklists</h2>
+    <form id="add-checklist" class="row">
+      <input name="title" maxlength="200" placeholder="New checklist name" aria-label="New checklist name" autocomplete="off">
+      <button class="primary" type="submit">Add</button>
+    </form>
+    <div class="list"></div>
+  </section>
+  <section id="reminders" role="tabpanel" aria-labelledby="tab-reminders">
+    <h2>Reminders</h2>
+    <form id="add-reminder">
+      <input name="title" maxlength="200" placeholder="Remind me to…" aria-label="Remind me to" autocomplete="off">
+      <div class="row">
+        <input name="due" type="datetime-local" aria-label="Date and time">
+        <select name="repeat" aria-label="Repeat">
+          <option value="none">Once</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+      <div id="new-early"></div>
+      <button class="primary wide" type="submit">Add reminder</button>
+      <p id="reminder-error" class="error" role="alert" hidden></p>
+    </form>
+    <div class="list"></div>
+  </section>
+  <p id="no-results" hidden>Nothing matches your search.</p>
+</main>
+<footer><label><input id="autostart" type="checkbox"> Start with Windows</label></footer>
+<div id="undo" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script src="icons.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
